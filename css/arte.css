@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Arte y Movimiento — Mundo "Energía", Volt, Íconos HW y Placa NEXUS
+   ========================================================================== */
+
+:root {
+  --acento: var(--color-menta, #5CFFB0);
+  --energia: 0;
+}
+
+/* ==========================================================================
+   1. Mundo "Energía" sobre el fondo PCB (.pcb-bg y .pcb-pulso)
+   ========================================================================== */
+
+.pcb-bg {
+  filter: saturate(calc(0.2 + var(--energia, 0) * 0.9))
+    brightness(calc(0.88 + var(--energia, 0) * 0.24));
+  opacity: calc(0.32 + var(--energia, 0) * 0.58);
+}
+
+.pcb-bg .pcb-traza {
+  stroke: var(--color-traza-inactiva, #2A5C48);
+  stroke-width: 2;
+  fill: none;
+}
+
+.pcb-bg .pcb-pulso {
+  fill: none;
+  stroke: var(--acento, #5CFFB0);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 28 190;
+  stroke-dashoffset: 0;
+  opacity: calc(var(--energia, 0) * 0.85);
+}
+
+@keyframes pcb-pulso-flujo {
+  0% {
+    stroke-dashoffset: 218;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   2. Avatar de Volt (.volt-avatar / .volt-box) — Sin marco cuadrado externo
+   ========================================================================== */
+
+.volt-avatar,
+.volt-box {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.volt-svg {
+  width: 56px;
+  height: 56px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1100px) {
+  .volt-svg {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+.volt-svg .volt-ojos {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.volt-svg .volt-destello {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Keyframes de Volt */
+@keyframes volt-parpadeo {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes volt-acierto-salto {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  }
+  32% {
+    transform: translateY(-10px) scale(1.06);
+    filter: drop-shadow(0 0 18px rgba(var(--rgb-menta), 0.72));
+  }
+  65% {
+    transform: translateY(1px) scale(0.98);
+    filter: drop-shadow(0 0 12px rgba(var(--rgb-menta), 0.45));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  }
+}
+
+@keyframes volt-error-vibracion {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes volt-destello-brillo {
+  0%,
+  100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   3. Íconos de hardware (.hw-icono)
+   ========================================================================== */
+
+.hw-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.zona-icono .hw-icono,
+.hw-icono.zona-icono {
+  width: 40px;
+  height: 40px;
+}
+
+.hw-icono-svg,
+.hw-icono svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   4. Placa madre NEXUS Hero (.nexus-hero-svg) — Apagada por defecto
+   ========================================================================== */
+
+.nexus-hero-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.nexus-traza {
+  stroke: var(--color-traza-inactiva, #2A5C48);
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+
+.nexus-nodo {
+  fill: var(--color-superficie-oscura, #0A1B14);
+  stroke: var(--color-traza-inactiva, #2A5C48);
+  stroke-width: 2;
+}
+
+.nexus-nucleo-marco {
+  fill: var(--color-placa, #12372A);
+  stroke: var(--color-cobre, #C77B3A);
+  stroke-width: 2.5;
+}
+
+.nexus-nucleo-die {
+  fill: var(--color-superficie-oscura, #0A1B14);
+  stroke: var(--color-borde-sutil, #275343);
+  stroke-width: 2;
+}
+
+.nexus-nucleo-centro {
+  fill: var(--color-superficie-oscura, #0A1B14);
+  stroke: var(--color-traza-inactiva, #2A5C48);
+  stroke-width: 2;
+}
+
+/* Estado iluminado / energizado (también usable en reduce-motion sin animación) */
+.nexus-hero-svg.is-energizada .nexus-traza,
+.nexus-encendiendo .nexus-traza {
+  stroke: var(--acento, #5CFFB0);
+  opacity: 1;
+}
+
+.nexus-hero-svg.is-energizada .nexus-nodo,
+.nexus-encendiendo .nexus-nodo {
+  fill: var(--acento, #5CFFB0);
+  stroke: var(--color-dorado, #E8B04A);
+}
+
+.nexus-hero-svg.is-energizada .nexus-nucleo-centro,
+.nexus-encendiendo .nexus-nucleo-centro {
+  fill: var(--color-superficie-acierto, #0D2E22);
+  stroke: var(--acento, #5CFFB0);
+}
+
+/* ==========================================================================
+   5. Movimiento solo cuando prefers-reduced-motion: no-preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pcb-bg {
+    transition: filter 420ms ease, opacity 420ms ease;
+  }
+
+  .pcb-bg .pcb-pulso {
+    animation: pcb-pulso-flujo 3.4s linear infinite;
+    transition: opacity 420ms ease;
+  }
+
+  .volt-svg .volt-ojos {
+    animation: volt-parpadeo 4.8s ease-in-out infinite;
+  }
+
+  .volt-svg--feliz .volt-destello {
+    animation: volt-destello-brillo 1.6s ease-in-out infinite;
+  }
+
+  .volt-reaccion-acierto {
+    animation: volt-acierto-salto 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .volt-reaccion-error {
+    animation: volt-error-vibracion 380ms ease-in-out both;
+  }
+
+  .nexus-traza,
+  .nexus-nodo,
+  .nexus-nucleo-centro {
+    transition: stroke 320ms ease, fill 320ms ease, opacity 320ms ease;
+  }
+}
+
+/* ==========================================================================
+   6. Modo estático estricto para prefers-reduced-motion: reduce
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pcb-bg,
+  .pcb-bg .pcb-pulso,
+  .volt-svg,
+  .volt-svg *,
+  .volt-reaccion-acierto,
+  .volt-reaccion-error,
+  .nexus-hero-svg,
+  .nexus-hero-svg * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

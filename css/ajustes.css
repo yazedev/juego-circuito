@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Panel de ajustes (engranaje del HUD) y selector de temas con miniaturas
+   ========================================================================== */
+
+.ajustes-panel {
+  max-width: 600px;
+}
+
+.ajustes-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ajustes-subtitulo {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-texto);
+}
+
+.selector-temas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-3);
+}
+
+.tema-swatch {
+  position: relative;
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--elev-1);
+  color: var(--color-texto);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: border-color var(--transicion-rapida), transform var(--transicion-rapida);
+}
+
+.tema-swatch:hover {
+  border-color: var(--color-dorado);
+}
+
+.tema-swatch[aria-pressed="true"] {
+  border-width: 3px;
+  border-color: var(--acento);
+  background-color: var(--color-superficie-control);
+}
+
+/* Miniatura: fondo del tema + panel + punto de acento (decorativa) */
+.tema-swatch-muestra {
+  --m-fondo: #0E1512;
+  --m-panel: #12372A;
+  --m-acento: #5CFFB0;
+  --m-borde: #275343;
+  position: relative;
+  width: 100%;
+  max-width: 76px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background-color: var(--m-fondo);
+  border: 1px solid var(--m-borde);
+  overflow: hidden;
+}
+
+.tema-swatch-muestra::before {
+  content: "";
+  position: absolute;
+  inset: 8px 8px 8px 8px;
+  border-radius: 4px;
+  background-color: var(--m-panel);
+  border: 1px solid var(--m-borde);
+}
+
+.tema-swatch-muestra > span {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background-color: var(--m-acento);
+}
+
+.tema-swatch-muestra::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 26px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background-color: var(--m-acento);
+  opacity: 0.85;
+}
+
+.tema-swatch-muestra[data-muestra="claro"] {
+  --m-fondo: #E9F0EC;
+  --m-panel: #FFFFFF;
+  --m-acento: #07703F;
+  --m-borde: #B7CCC1;
+}
+
+.tema-swatch-muestra[data-muestra="neon"] {
+  --m-fondo: #0A0613;
+  --m-panel: #22143E;
+  --m-acento: #3DF5FF;
+  --m-borde: #FF7AF0;
+}
+
+.tema-swatch-muestra[data-muestra="terminal"] {
+  --m-fondo: #000000;
+  --m-panel: #071107;
+  --m-acento: #33FF66;
+  --m-borde: #1E4A1E;
+}
+
+.tema-swatch-muestra[data-muestra="contraste"] {
+  --m-fondo: #000000;
+  --m-panel: #000000;
+  --m-acento: #FFFF00;
+  --m-borde: #FFFFFF;
+}
+
+/* Marca de seleccionado: icono + borde, nunca solo color */
+.tema-swatch-check {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 24px;
+  height: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--acento);
+  color: var(--color-texto-oscuro);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tema-swatch[aria-pressed="true"] .tema-swatch-check {
+  display: inline-flex;
+}
+
+.tema-swatch-nombre {
+  line-height: 1.2;
+}
+
+/* Icono engranaje del HUD */
+#btn-ajustes svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tema-swatch:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Sonido: silenciar + sliders accesibles */
+.btn-silenciar {
+  align-self: flex-start;
+}
+
+.btn-silenciar.is-activo {
+  border-color: var(--acento);
+}
+
+.ajuste-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "etiqueta valor"
+    "control control";
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.ajuste-slider label {
+  grid-area: etiqueta;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.ajuste-slider output {
+  grid-area: valor;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-texto);
+}
+
+.ajuste-slider input[type="range"] {
+  grid-area: control;
+  width: 100%;
+  min-height: var(--touch-target);
+  margin: 0;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+#btn-activar-sonido {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+#btn-activar-sonido .icono-svg svg {
+  width: 22px;
+  height: 22px;
+}
+
+#btn-activar-sonido[aria-pressed="true"] {
+  border-color: var(--acento);
+}

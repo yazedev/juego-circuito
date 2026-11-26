@@ -1,0 +1,518 @@
+/* ==========================================================================
+   Pantalla final: galería de insignias, certificado digital y aprendizajes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Galería de insignias
+   -------------------------------------------------------------------------- */
+
+.galeria-insignias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.galeria-item {
+  margin: 0;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  background-color: var(--elev-1);
+  border: 2px solid var(--color-borde-sutil);
+  border-radius: var(--radius-lg);
+}
+
+.galeria-item.is-desbloqueada {
+  border-color: var(--color-borde-dorado);
+}
+
+.galeria-item.is-bloqueada {
+  border-style: dashed;
+}
+
+.galeria-arte {
+  width: 120px;
+}
+
+.galeria-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.galeria-nombre {
+  font-family: var(--font-titulo);
+  font-size: var(--text-base);
+  color: var(--color-texto);
+}
+
+.galeria-estado {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-texto-suave);
+}
+
+.is-desbloqueada .galeria-estado {
+  color: var(--color-menta);
+}
+
+.galeria-frase {
+  font-size: var(--text-sm);
+  color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Campo de nombre
+   -------------------------------------------------------------------------- */
+
+.cert-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 420px;
+}
+
+.cert-campo label {
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.cert-opcional {
+  font-weight: 400;
+  color: var(--color-texto-suave);
+  font-size: var(--text-sm);
+}
+
+.cert-campo input {
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.875rem;
+  font-size: var(--text-base);
+  color: var(--color-texto);
+  background-color: var(--elev-1);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radius-md);
+}
+
+.cert-campo input:focus-visible {
+  border-color: var(--color-foco);
+}
+
+/* --------------------------------------------------------------------------
+   Certificado (papel claro fijo: se lee igual en todos los temas e impreso)
+   -------------------------------------------------------------------------- */
+
+.certificado {
+  --cert-papel: #FFFBEF;
+  --cert-tinta: #231B12;
+  --cert-oro: #7A5300;
+  --cert-suave: #4A3F33;
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  color: var(--cert-tinta);
+  background-color: var(--cert-papel);
+  background-image: radial-gradient(circle at 50% 0%, rgba(226, 174, 34, 0.12), transparent 60%);
+  border: 3px solid var(--cert-oro);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 8px var(--cert-papel), inset 0 0 0 10px rgba(122, 83, 0, 0.55);
+  font-family: var(--font-texto);
+  overflow: hidden;
+}
+
+/* Esquinas tipo pista de circuito */
+.cert-marco {
+  position: absolute;
+  inset: 18px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cert-oro), var(--cert-oro)) top left / 46px 2px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) top left / 2px 46px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) top right / 46px 2px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) top right / 2px 46px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) bottom left / 46px 2px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) bottom left / 2px 46px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) bottom right / 46px 2px no-repeat,
+    linear-gradient(var(--cert-oro), var(--cert-oro)) bottom right / 2px 46px no-repeat;
+}
+
+.cert-encabezado {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cert-oro);
+}
+
+.cert-titulo {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-titulo);
+  font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--cert-tinta);
+}
+
+.cert-otorga,
+.cert-motivo {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--cert-suave);
+}
+
+.cert-nombre {
+  margin: var(--space-1) 0;
+  min-width: min(100%, 360px);
+  padding: 0 var(--space-4) var(--space-1);
+  border-bottom: 2px solid var(--cert-oro);
+  font-family: var(--font-titulo);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--cert-tinta);
+  overflow-wrap: anywhere;
+}
+
+.cert-nombre.is-por-defecto {
+  color: var(--cert-suave);
+}
+
+.cert-datos {
+  margin: var(--space-3) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-8);
+}
+
+.cert-datos div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cert-datos dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cert-oro);
+}
+
+.cert-datos dd {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: var(--text-lg);
+  color: var(--cert-tinta);
+}
+
+.cert-insignias-lista {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.cert-insignia {
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.cert-insignia .insignia-svg {
+  width: 56px;
+}
+
+.cert-insignia-nombre {
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  color: var(--cert-tinta);
+}
+
+.cert-pie {
+  width: 100%;
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cert-sello {
+  width: 112px;
+}
+
+.sello-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.sello-giro {
+  transform-box: view-box;
+  transform-origin: 70px 70px;
+}
+
+.sello-brillo {
+  transform: translateX(-40px);
+}
+
+.cert-firma {
+  flex: 0 1 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cert-firma-trazo {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  color: #1C2A4A;
+}
+
+.cert-firma-volt {
+  width: 52px;
+}
+
+.cert-firma-volt .volt-svg {
+  width: 52px;
+  height: 52px;
+  filter: none;
+}
+
+.firma-svg {
+  width: 170px;
+  height: auto;
+}
+
+.cert-firma-nombre {
+  margin: var(--space-1) 0 0;
+  width: 100%;
+  padding-top: var(--space-1);
+  border-top: 2px solid var(--cert-tinta);
+  font-size: var(--text-sm);
+  color: var(--cert-suave);
+}
+
+.btn-icono-svg {
+  flex-shrink: 0;
+}
+
+#btn-imprimir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Aprendizajes en tarjetas con icono + frase corta
+   -------------------------------------------------------------------------- */
+
+.aprendizaje-tarjeta--corta .aprendizaje-cabecera {
+  justify-content: flex-start;
+  gap: var(--space-3);
+}
+
+.aprendizaje-icono-grande {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: var(--elev-2);
+  border: 1.5px solid var(--color-borde-sutil);
+}
+
+.aprendizaje-icono-grande svg {
+  width: 40px;
+  height: 40px;
+}
+
+.aprendizaje-frase {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sello-giro {
+    animation: sello-girar 40s linear infinite;
+  }
+
+  .sello-brillo {
+    animation: sello-barrido 4s ease-in-out infinite;
+  }
+
+  .firma-trazo {
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    animation: firma-dibujar 1.8s ease-out 0.4s forwards;
+  }
+}
+
+@keyframes sello-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sello-barrido {
+  0% {
+    transform: translateX(-40px);
+  }
+  45%,
+  100% {
+    transform: translateX(180px);
+  }
+}
+
+@keyframes firma-dibujar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Impresión: A4 horizontal, solo el certificado, legible en blanco y negro
+   -------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+  }
+
+  /* Solo queda el camino hasta el certificado: sin espacio vacío ni páginas extra */
+  .pcb-bg,
+  .confeti-canvas,
+  .hud,
+  .modal-backdrop,
+  .vista:not(#vista-cierre),
+  .panel-cierre > :not(.cierre-certificado),
+  .cierre-certificado > :not(#certificado) {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main-contenido,
+  #vista-cierre,
+  .panel-cierre,
+  .cierre-certificado {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+
+  #certificado {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: 186mm;
+    margin: 0;
+    padding: 14mm 18mm;
+    justify-content: center;
+    gap: 3mm;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 2.5pt solid #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #certificado .cert-marco {
+    inset: 5mm;
+    border: 1pt solid #000000;
+    background: none;
+  }
+
+  #certificado .cert-titulo,
+  #certificado .cert-nombre,
+  #certificado .cert-datos dd,
+  #certificado .cert-insignia-nombre {
+    color: #000000 !important;
+  }
+
+  #certificado .cert-encabezado,
+  #certificado .cert-otorga,
+  #certificado .cert-motivo,
+  #certificado .cert-datos dt,
+  #certificado .cert-firma-nombre,
+  #certificado .cert-nombre.is-por-defecto {
+    color: #222222 !important;
+  }
+
+  #certificado .cert-nombre {
+    border-bottom-color: #000000;
+  }
+
+  #certificado .cert-firma-nombre {
+    border-top-color: #000000;
+  }
+
+  #certificado .cert-firma-trazo {
+    color: #000000;
+  }
+
+  /* En papel, sin animación: firma completa y sello quieto */
+  #certificado .firma-trazo {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  #certificado .sello-giro,
+  #certificado .sello-brillo,
+  #certificado .insignia-brillo {
+    animation: none !important;
+  }
+
+  #certificado .sello-brillo,
+  #certificado .insignia-brillo {
+    display: none;
+  }
+
+  #certificado .insignia-svg,
+  #certificado .sello-svg {
+    filter: none;
+  }
+}

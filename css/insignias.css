@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Insignias (SVG originales), bandeja del HUD y ceremonia de fin de fase
+   ========================================================================== */
+
+.insignia-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.insignia-svg.is-bloqueada {
+  filter: none;
+}
+
+.insignia-brillo {
+  transform: translateX(-60px);
+}
+
+/* --------------------------------------------------------------------------
+   Bandeja del HUD
+   -------------------------------------------------------------------------- */
+
+.bandeja-insignias {
+  list-style: none;
+  margin: 0;
+  padding: 0.125rem 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-borde-sutil);
+  border-radius: var(--radius-pill);
+  background-color: var(--elev-2);
+}
+
+.bandeja-ranura {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bandeja-ranura .insignia-svg {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.bandeja-ranura .insignia-svg.is-bloqueada {
+  filter: none;
+}
+
+/* Destello del encastre */
+.bandeja-ranura::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid var(--color-dorado);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 400px) {
+  .bandeja-ranura {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ceremonia
+   -------------------------------------------------------------------------- */
+
+.ceremonia {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ceremonia-caja-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.caja-misteriosa {
+  position: relative;
+  width: clamp(150px, 40vw, 200px);
+  height: clamp(150px, 40vw, 200px);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  background: transparent;
+  border: 3px dashed transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  color: inherit;
+}
+
+.caja-misteriosa:hover {
+  border-color: var(--color-borde-dorado);
+}
+
+.caja-misteriosa:disabled {
+  cursor: default;
+}
+
+.caja-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4));
+}
+
+.caja-tapa,
+.caja-cuerpo,
+.caja-chispas path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ceremonia-instruccion {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-dorado);
+}
+
+.ceremonia-mano {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+}
+
+.mano-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.caja-misteriosa.is-abierta + .ceremonia-instruccion {
+  visibility: hidden;
+}
+
+/* Premio: insignia grande + nombre + frase */
+.ceremonia-premio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.premio-insignia {
+  margin: 0;
+  width: min(220px, 70vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.premio-insignia .insignia-svg {
+  width: min(160px, 46vw);
+}
+
+.premio-nivel {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-borde-dorado);
+  color: var(--color-dorado);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.premio-nombre {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: var(--text-xl);
+  color: var(--color-texto);
+}
+
+.premio-frase {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-texto);
+}
+
+/* Resumen corto de zona (chips) */
+.resumen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumen-chips li {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--elev-1);
+  border: 1.5px solid var(--color-borde-sutil);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento (solo sin preferencia de movimiento reducido)
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .insignia-svg:not(.is-bloqueada) .insignia-brillo {
+    animation: insignia-barrido 3.6s ease-in-out infinite;
+  }
+
+  .bandeja-ranura .insignia-brillo {
+    animation-duration: 5s;
+  }
+
+  .bandeja-ranura.is-encastre {
+    animation: insignia-encastre 900ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  }
+
+  .bandeja-ranura.is-encastre::after {
+    animation: insignia-destello 900ms ease-out both;
+  }
+
+  .caja-misteriosa:not(.is-abierta) .caja-svg {
+    animation: caja-flotar 2.6s ease-in-out infinite;
+  }
+
+  .caja-misteriosa:not(.is-abierta) .caja-cuerpo {
+    animation: caja-latido 1.3s ease-in-out infinite;
+  }
+
+  .caja-misteriosa:not(.is-abierta) .caja-chispas path {
+    animation: caja-chispa 1.6s ease-in-out infinite;
+  }
+
+  .caja-misteriosa:not(.is-abierta) .caja-chispas path:nth-child(2n) {
+    animation-delay: 0.8s;
+  }
+
+  .ceremonia-mano {
+    animation: mano-toque 1.3s ease-in-out infinite;
+  }
+
+  .caja-misteriosa.is-abierta .caja-tapa {
+    animation: caja-tapa-abre 600ms cubic-bezier(0.3, 1.2, 0.4, 1) both;
+  }
+
+  .caja-misteriosa.is-abierta .caja-cuerpo {
+    animation: caja-cuerpo-sale 700ms ease-in 250ms both;
+  }
+
+  .premio-insignia {
+    animation: premio-aparece 700ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  }
+
+  .premio-insignia + .premio-insignia {
+    animation-delay: 250ms;
+  }
+
+  .volt-svg--celebrando {
+    animation: volt-festejo 1.1s ease-in-out infinite;
+  }
+
+  .volt-svg--animo {
+    animation: volt-animo 2.4s ease-in-out infinite;
+  }
+}
+
+/* Movimiento reducido: misma secuencia con fundidos simples.
+   (Mayor especificidad que la regla global de base.css.) */
+@media (prefers-reduced-motion: reduce) {
+  .ceremonia .caja-misteriosa.is-abierta .caja-svg,
+  .ceremonia .premio-insignia {
+    animation: fundido-simple 450ms ease both !important;
+    animation-duration: 450ms !important;
+  }
+
+  .ceremonia .caja-misteriosa.is-abierta .caja-svg {
+    animation-name: fundido-salida !important;
+  }
+
+  .ceremonia .premio-insignia + .premio-insignia {
+    animation-delay: 200ms !important;
+  }
+}
+
+@keyframes insignia-barrido {
+  0% {
+    transform: translateX(-60px);
+  }
+  45%,
+  100% {
+    transform: translateX(170px);
+  }
+}
+
+@keyframes insignia-encastre {
+  0% {
+    transform: translateY(-26px) scale(1.9);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(2px) scale(0.88);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes insignia-destello {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes caja-flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes caja-latido {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes caja-chispa {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(25deg);
+  }
+}
+
+@keyframes mano-toque {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes caja-tapa-abre {
+  to {
+    transform: translate(-18px, -46px) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes caja-cuerpo-sale {
+  to {
+    transform: scale(0.6) translateY(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes premio-aparece {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes volt-festejo {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+@keyframes volt-animo {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fundido-simple {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fundido-salida {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* HUD angosto: puntaje y nivel arriba; bandeja y energía en una segunda fila */
+@media (max-width: 639.98px) {
+  .hud-fila-estado {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .hud-fila-estado .hud-badges {
+    flex: 1 0 100%;
+  }
+
+  .hud-fila-estado .bandeja-insignias {
+    order: 2;
+  }
+
+  .hud-fila-estado .energia-bloque {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 80px;
+    max-width: none;
+  }
+}

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIRCUITO: Misión Reinicio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    /* Tema antes de pintar (evita parpadeo). Guardado o, en la 1.ª visita, el del sistema. */
+    (function () {
+      var validos = { oscuro: 1, claro: 1, neon: 1, terminal: 1, contraste: 1 };
+      var tema = null;
+      try {
+        tema = window.localStorage.getItem('circuito-tema');
+      } catch (e) {}
+      if (!validos[tema]) {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/arte.css">
+  <link rel="stylesheet" href="css/animaciones.css">
+  <link rel="stylesheet" href="css/ajustes.css">
+  <link rel="stylesheet" href="css/insignias.css">
+  <link rel="stylesheet" href="css/certificado.css">
+
+  <script defer src="data/preguntas.js"></script>
+  <script defer src="js/estado.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/confeti.js"></script>
+  <script defer src="js/arte.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/insignias.js"></script>
+  <script defer src="js/certificado.js"></script>
+  <script defer src="js/temas.js"></script>
+  <script defer src="js/ajustes.js"></script>
+  <script defer src="js/desafios/vf.js"></script>
+  <script defer src="js/desafios/opcion.js"></script>
+  <script defer src="js/desafios/conectar.js"></script>
+  <script defer src="js/desafios/arrastrar.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Decoración sutil de placa madre (PCB) -->
+    <div class="pcb-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.22">
+          <path d="M40 90 H220 L260 130 H440" />
+          <circle cx="40" cy="90" r="4" />
+          <circle cx="440" cy="130" r="4" />
+          <path d="M1160 140 H980 L940 180 H790" />
+          <circle cx="1160" cy="140" r="4" />
+          <circle cx="790" cy="180" r="4" />
+          <path d="M60 660 H260 L300 620 H510" />
+          <circle cx="60" cy="660" r="4" />
+          <circle cx="510" cy="620" r="4" />
+          <path d="M1140 680 H920 L880 640 H690" />
+          <circle cx="1140" cy="680" r="4" />
+          <circle cx="690" cy="640" r="4" />
+          <rect x="540" y="340" width="120" height="120" rx="12" />
+          <path d="M540 370 H490 M540 400 H490 M540 430 H490" />
+          <path d="M660 370 H710 M660 400 H710 M660 430 H710" />
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path class="pcb-pulso" d="M40 90 H220 L260 130 H440" />
+          <path class="pcb-pulso" d="M1160 140 H980 L940 180 H790" />
+          <path class="pcb-pulso" d="M60 660 H260 L300 620 H510" />
+          <path class="pcb-pulso" d="M1140 680 H920 L880 640 H690" />
+          <path class="pcb-pulso" d="M180 290 H420 L490 370 H540" />
+          <path class="pcb-pulso" d="M1020 490 H780 L710 430 H660" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Barra superior HUD -->
+    <header class="hud">
+      <div class="hud-top">
+        <div class="hud-marca">
+          <span class="hud-marca-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              <path d="M12 9l-2 3h4l-2 3" />
+            </svg>
+          </span>
+          <span id="hud-titulo" class="hud-marca-texto"><span class="hud-titulo-corto">CIRCUITO</span><span class="hud-titulo-largo">: Misión Reinicio</span></span>
+        </div>
+
+        <div class="hud-controles">
+          <button
+            id="btn-ajustes"
+            type="button"
+            class="btn-icono"
+            aria-haspopup="dialog"
+            aria-controls="modal-ajustes"
+            aria-label="Ajustes: sonido y tema"
+            title="Ajustes"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.9 4.6 1.7 1.7 0 0 0 9.93 3.04V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z" />
+            </svg>
+          </button>
+          <button
+            id="btn-sonido"
+            type="button"
+            class="btn-icono"
+            aria-pressed="false"
+            aria-label="Activar sonido"
+            title="Activar o silenciar sonido"
+          >
+            <span class="icono-svg" aria-hidden="true"></span>
+            <span class="sonido-texto sr-only">Sonido: Off</span>
+          </button>
+          <button
+            id="btn-ayuda-hud"
+            type="button"
+            class="btn-icono"
+            aria-label="Cómo jugar"
+            title="Cómo jugar"
+          >
+            <span class="icono-svg" aria-hidden="true">?</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-progreso">
+        <div class="hud-fila-estado">
+          <div class="hud-badges">
+            <span id="hud-puntaje" class="badge-mono">0 / 800 pts</span>
+            <span id="hud-puntos-flotante" class="puntos-flotante" aria-hidden="true" hidden></span>
+            <span id="hud-nivel" class="badge-nivel">Inicio</span>
+          </div>
+
+          <ul id="bandeja-insignias" class="bandeja-insignias" aria-label="Insignias"></ul>
+
+          <div class="energia-bloque">
+            <span class="energia-etiqueta">Energía de la placa</span>
+            <div class="energia-barra energia-mini">
+              <div
+                id="energia-fill"
+                class="energia-fill"
+                role="progressbar"
+                aria-label="Energía de la placa"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                style="width: 0%"
+              ></div>
+            </div>
+            <span id="energia-texto" class="energia-texto">0% (0/8)</span>
+          </div>
+        </div>
+
+        <div id="trazas-pcb" class="trazas-pcb" aria-label="Progreso de las 8 trazas del circuito">
+          <svg viewBox="0 0 800 56" aria-hidden="true">
+            <!-- 8 trazas PCB hacia los 8 nodos de desafío -->
+            <path class="traza-camino" data-traza="0" d="M 14 28 H 34" />
+            <path class="traza-camino" data-traza="1" d="M 66 28 H 88 L 98 18 H 124 L 134 28" />
+            <path class="traza-camino" data-traza="2" d="M 166 28 H 188 L 198 38 H 224 L 234 28" />
+            <path class="traza-camino" data-traza="3" d="M 266 28 H 288 L 298 18 H 324 L 334 28" />
+            <path class="traza-camino" data-traza="4" d="M 366 28 H 434" />
+            <path class="traza-camino" data-traza="5" d="M 466 28 H 488 L 498 18 H 524 L 534 28" />
+            <path class="traza-camino" data-traza="6" d="M 566 28 H 588 L 598 38 H 624 L 634 28" />
+            <path class="traza-camino" data-traza="7" d="M 666 28 H 688 L 698 18 H 724 L 734 28" />
+
+            <g class="traza-grupo" data-grupo="0">
+              <circle class="traza-nodo" data-nodo="0" cx="50" cy="28" r="16" />
+              <text class="traza-numero" x="50" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">1</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 43.5 28.5 L 48 33 L 56.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="1">
+              <circle class="traza-nodo" data-nodo="1" cx="150" cy="28" r="16" />
+              <text class="traza-numero" x="150" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">2</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 143.5 28.5 L 148 33 L 156.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="2">
+              <circle class="traza-nodo" data-nodo="2" cx="250" cy="28" r="16" />
+              <text class="traza-numero" x="250" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">3</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 243.5 28.5 L 248 33 L 256.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="3">
+              <circle class="traza-nodo" data-nodo="3" cx="350" cy="28" r="16" />
+              <text class="traza-numero" x="350" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">4</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 343.5 28.5 L 348 33 L 356.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="4">
+              <circle class="traza-nodo" data-nodo="4" cx="450" cy="28" r="16" />
+              <text class="traza-numero" x="450" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">5</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 443.5 28.5 L 448 33 L 456.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="5">
+              <circle class="traza-nodo" data-nodo="5" cx="550" cy="28" r="16" />
+              <text class="traza-numero" x="550" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">6</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 543.5 28.5 L 548 33 L 556.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="6">
+              <circle class="traza-nodo" data-nodo="6" cx="650" cy="28" r="16" />
+              <text class="traza-numero" x="650" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">7</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 643.5 28.5 L 648 33 L 656.5 23.5" />
+            </g>
+            <g class="traza-grupo" data-grupo="7">
+              <circle class="traza-nodo" data-nodo="7" cx="750" cy="28" r="16" />
+              <text class="traza-numero" x="750" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--color-texto-suave)" font-size="13">8</text>
+              <path class="traza-check" fill="none" stroke="var(--color-texto-oscuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M 743.5 28.5 L 748 33 L 756.5 23.5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="main-contenido" class="main-contenido">
+      <!-- Vista 1: Inicio -->
+      <section id="vista-inicio" class="vista is-activa" aria-labelledby="inicio-titulo">
+        <div class="panel-solido panel-inicio">
+          <div class="inicio-hero-grid">
+            <div class="inicio-col-texto">
+              <div id="volt-inicio" class="volt-box volt-avatar" aria-hidden="true"></div>
+              <span id="inicio-nivel-educativo" class="badge-tipo">3.º año de Secundaria · Informática</span>
+              <h1 id="inicio-titulo" class="titulo-hero">CIRCUITO: Misión Reinicio</h1>
+              <p id="inicio-descripcion" class="inicio-descripcion">
+                La PC «NEXUS» se apagó de golpe. Entrás a la placa madre junto a Volt para reparar
+                dos zonas de circuitos a lo largo de 8 desafíos y devolverle la energía, sin cronómetro ni apuros.
+              </p>
+              <ul id="inicio-objetivos" class="inicio-objetivos"></ul>
+              <div class="inicio-acciones">
+                <button id="btn-encender" type="button" class="btn btn-primario">
+                  <span class="btn-power-icono" aria-hidden="true"></span>
+                  <span>Encender</span>
+                </button>
+                <button id="btn-activar-sonido" type="button" class="btn btn-secundario" aria-pressed="false">
+                  <span class="icono-svg" aria-hidden="true"></span>
+                  <span class="btn-activar-sonido-texto">Activar sonido</span>
+                </button>
+                <button id="btn-como-jugar" type="button" class="btn btn-secundario">
+                  Cómo jugar
+                </button>
+              </div>
+            </div>
+            <div class="inicio-col-arte">
+              <div id="inicio-placa-ilustracion" class="inicio-placa-ilustracion" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista 2: Juego -->
+      <section id="vista-juego" class="vista" aria-labelledby="desafio-enunciado" hidden>
+        <div class="juego-layout">
+          <aside class="juego-sidebar">
+            <div class="volt-barra panel-solido panel-secundario">
+              <div class="volt-barra-fila">
+                <div id="volt-juego" class="volt-box volt-avatar" aria-hidden="true"></div>
+                <div class="volt-globo">
+                  <p id="volt-dialogo" class="volt-dialogo volt-globo-texto" aria-live="polite">
+                    ¡Listos para diagnosticar la placa!
+                  </p>
+                  <button
+                    id="btn-volt-leer-mas"
+                    type="button"
+                    class="volt-leer-mas btn-saber-mas"
+                    aria-expanded="false"
+                    aria-controls="volt-detalle"
+                    hidden
+                  >
+                    Saber más
+                  </button>
+                  <p id="volt-detalle" class="volt-detalle" hidden></p>
+                </div>
+                <button
+                  id="btn-pista"
+                  type="button"
+                  class="btn btn-secundario btn-pista"
+                  aria-expanded="false"
+                  aria-controls="caja-pista"
+                >
+                  Pista (−5 pts)
+                </button>
+              </div>
+              <div id="caja-pista" class="caja-pista" hidden></div>
+            </div>
+          </aside>
+
+          <div class="juego-principal">
+            <article class="panel-solido panel-desafio panel-desafio-activo">
+              <div class="desafio-meta">
+                <span id="desafio-numero" class="badge-mono">Desafío 1 / 8</span>
+                <span id="desafio-tipo" class="badge-tipo">Desafío</span>
+                <span id="desafio-intentos" class="badge-intentos">Intentos: 2 / 2</span>
+              </div>
+
+              <h2 id="desafio-enunciado" class="desafio-enunciado" tabindex="-1"></h2>
+
+              <div id="desafio-escenario" class="caja-escenario" hidden></div>
+
+              <div id="desafio-contenedor" class="desafio-contenedor"></div>
+
+              <div id="feedback-panel" class="feedback-panel" hidden>
+                <span id="feedback-icono" class="feedback-icono" aria-hidden="true"></span>
+                <div class="feedback-contenido">
+                  <div class="feedback-anuncio" role="status" aria-live="polite">
+                    <strong id="feedback-titulo" class="feedback-titulo"></strong>
+                    <p id="feedback-texto" class="feedback-texto"></p>
+                    <p id="feedback-sr" class="sr-only"></p>
+                  </div>
+                  <button
+                    id="btn-feedback-mas"
+                    type="button"
+                    class="btn-saber-mas"
+                    aria-expanded="false"
+                    aria-controls="feedback-detalle"
+                    hidden
+                  >
+                    Saber más
+                  </button>
+                  <p id="feedback-detalle" class="feedback-detalle" hidden></p>
+                </div>
+              </div>
+
+              <div class="desafio-acciones">
+                <button id="btn-continuar" type="button" class="btn btn-primario" hidden>
+                  Continuar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista 3: Transición entre zonas / Reintento -->
+      <section id="vista-transicion" class="vista" aria-labelledby="transicion-titulo" hidden>
+        <canvas id="confeti-ceremonia" class="confeti-canvas" aria-hidden="true"></canvas>
+        <div class="panel-solido panel-transicion">
+          <div class="transicion-escena">
+            <div id="transicion-placa" class="transicion-placa" aria-hidden="true"></div>
+            <div id="transicion-volt" class="volt-box volt-avatar volt-grande" aria-hidden="true"></div>
+          </div>
+          <h2 id="transicion-titulo" class="transicion-titulo" tabindex="-1"></h2>
+          <p id="transicion-texto" class="transicion-texto"></p>
+          <div id="transicion-resumen" class="resumen-zona"></div>
+
+          <!-- Ceremonia de fin de fase: caja misteriosa -> insignia -->
+          <div id="ceremonia" class="ceremonia" hidden>
+            <div id="ceremonia-caja-bloque" class="ceremonia-caja-bloque">
+              <button
+                id="caja-misteriosa"
+                type="button"
+                class="caja-misteriosa"
+                aria-label="Caja misteriosa: tocala para abrirla"
+                aria-describedby="transicion-titulo"
+              ></button>
+              <p class="ceremonia-instruccion" aria-hidden="true">
+                <span id="ceremonia-mano" class="ceremonia-mano"></span>
+                <span>¡Tocá la caja!</span>
+              </p>
+            </div>
+            <div id="ceremonia-premio" class="ceremonia-premio" hidden></div>
+          </div>
+          <p id="ceremonia-anuncio" class="sr-only" aria-live="assertive"></p>
+
+          <button id="btn-transicion-accion" type="button" class="btn btn-primario"></button>
+        </div>
+      </section>
+
+      <!-- Vista 4: Cierre / PC reiniciada -->
+      <section id="vista-cierre" class="vista" aria-labelledby="cierre-titulo" hidden>
+        <canvas id="confeti-canvas" class="confeti-canvas" aria-hidden="true"></canvas>
+        <div class="panel-solido panel-cierre">
+          <div id="volt-cierre" class="volt-box volt-avatar volt-grande" aria-hidden="true"></div>
+          <span class="badge-tipo">NEXUS operativa</span>
+          <h2 id="cierre-titulo" class="titulo-hero" tabindex="-1">PC reiniciada</h2>
+          <p id="cierre-subtitulo" class="cierre-subtitulo">
+            Reparaste la Zona Núcleo y la Zona Diagnóstico para devolverle la energía completa a NEXUS.
+          </p>
+
+          <div id="cierre-puntaje" class="puntaje-final"></div>
+
+          <section class="cierre-bloque" aria-labelledby="cierre-insignias-titulo">
+            <h3 id="cierre-insignias-titulo" class="cierre-subencabezado">Tus insignias</h3>
+            <div id="cierre-insignias" class="galeria-insignias"></div>
+          </section>
+
+          <section class="cierre-bloque cierre-certificado" aria-labelledby="cierre-certificado-titulo">
+            <h3 id="cierre-certificado-titulo" class="cierre-subencabezado">Tu certificado</h3>
+            <div class="cert-campo">
+              <label for="cert-nombre-entrada">¿Cómo te llamás? <span class="cert-opcional">(opcional, no se guarda)</span></label>
+              <input
+                id="cert-nombre-entrada"
+                type="text"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                inputmode="text"
+              >
+            </div>
+
+            <article id="certificado" class="certificado" aria-labelledby="cert-titulo">
+              <div class="cert-marco" aria-hidden="true"></div>
+              <p class="cert-encabezado">PC NEXUS · CIRCUITO: Misión Reinicio</p>
+              <h4 id="cert-titulo" class="cert-titulo">Certificado de Técnico/a Reparador/a de NEXUS</h4>
+              <p class="cert-otorga">Se otorga a</p>
+              <p id="cert-nombre" class="cert-nombre" aria-live="polite"></p>
+              <p class="cert-motivo">por reparar la Zona Núcleo y la Zona Diagnóstico y reiniciar la PC NEXUS.</p>
+              <dl class="cert-datos">
+                <div>
+                  <dt>Puntaje</dt>
+                  <dd id="cert-puntaje"></dd>
+                </div>
+                <div>
+                  <dt>Fecha</dt>
+                  <dd id="cert-fecha"></dd>
+                </div>
+              </dl>
+              <div id="cert-insignias" class="cert-insignias"></div>
+              <div class="cert-pie">
+                <div id="cert-sello" class="cert-sello"></div>
+                <div class="cert-firma">
+                  <div id="cert-firma-trazo" class="cert-firma-trazo"></div>
+                  <p class="cert-firma-nombre">Volt · Asistente de NEXUS</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="cierre-acciones">
+              <button id="btn-imprimir" type="button" class="btn btn-secundario">
+                <svg class="btn-icono-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+                Imprimir / Guardar PDF
+              </button>
+            </div>
+          </section>
+
+          <section class="cierre-bloque" aria-labelledby="cierre-aprendizajes-titulo">
+            <h3 id="cierre-aprendizajes-titulo" class="cierre-subencabezado">3 aprendizajes clave</h3>
+            <ol id="cierre-aprendizajes" class="aprendizajes-lista aprendizajes-tarjetas"></ol>
+          </section>
+
+          <div class="cierre-acciones">
+            <button id="btn-jugar-nuevo" type="button" class="btn btn-primario">
+              Jugar de nuevo
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Cómo jugar -->
+  <div
+    id="modal-como-jugar"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    hidden
+  >
+    <div class="modal-panel panel-solido">
+      <h2 id="modal-titulo" class="modal-titulo">Cómo jugar</h2>
+      <ol id="modal-pasos" class="pasos-lista"></ol>
+      <div class="modal-acciones">
+        <button id="btn-cerrar-modal" type="button" class="btn btn-primario">
+          ¡Entendido!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajustes -->
+  <div
+    id="modal-ajustes"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ajustes-titulo"
+    hidden
+  >
+    <div class="modal-panel panel-solido ajustes-panel">
+      <h2 id="ajustes-titulo" class="modal-titulo">Ajustes</h2>
+      <section class="ajustes-seccion" aria-labelledby="ajustes-sonido-titulo">
+        <h3 id="ajustes-sonido-titulo" class="ajustes-subtitulo">Sonido</h3>
+        <button id="btn-ajustes-silenciar" type="button" class="btn btn-secundario btn-silenciar">
+          Activar sonido
+        </button>
+        <div class="ajuste-slider">
+          <label for="vol-general">Volumen general</label>
+          <input id="vol-general" type="range" min="0" max="100" step="5" data-canal="general">
+          <output id="vol-general-valor" for="vol-general" aria-hidden="true"></output>
+        </div>
+        <div class="ajuste-slider">
+          <label for="vol-musica">Música</label>
+          <input id="vol-musica" type="range" min="0" max="100" step="5" data-canal="musica">
+          <output id="vol-musica-valor" for="vol-musica" aria-hidden="true"></output>
+        </div>
+        <div class="ajuste-slider">
+          <label for="vol-efectos">Efectos</label>
+          <input id="vol-efectos" type="range" min="0" max="100" step="5" data-canal="efectos">
+          <output id="vol-efectos-valor" for="vol-efectos" aria-hidden="true"></output>
+        </div>
+      </section>
+      <section class="ajustes-seccion" aria-labelledby="ajustes-tema-titulo">
+        <h3 id="ajustes-tema-titulo" class="ajustes-subtitulo">Tema</h3>
+        <div id="selector-temas" class="selector-temas" role="group" aria-labelledby="ajustes-tema-titulo"></div>
+      </section>
+      <p id="ajustes-anuncio" class="sr-only" aria-live="polite"></p>
+      <div class="modal-acciones">
+        <button id="btn-cerrar-ajustes" type="button" class="btn btn-primario">
+          Listo
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

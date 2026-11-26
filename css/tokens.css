@@ -1,0 +1,423 @@
+/* ==========================================================================
+   Tipografía local OFL (.woff2)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("../assets/fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Design Tokens — Circuito Escolar (WCAG AA >= 4.5:1)
+   Temas: [data-tema] sobre <html>. "oscuro" = :root (valor por defecto).
+   Los nombres de color describen ROLES, no tonos fijos:
+   - --color-menta  : acierto / acento principal (texto, bordes y relleno)
+   - --color-dorado : estado actual / destacado
+   - --color-coral  : error (bordes y relleno)
+   - --color-texto-oscuro : texto sobre rellenos de acento
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Paleta base */
+  --color-fondo: #0E1512;
+  --color-placa: #12372A;
+  --color-cobre: #C77B3A;
+  --color-dorado: #E8B04A;
+  --color-menta: #5CFFB0;
+  --color-coral: #FF5C7A;
+  --color-texto: #F2F7F4;
+
+  /* Canales RGB para transparencias (rgba(var(--rgb-x), a)) */
+  --rgb-menta: 92, 255, 176;
+  --rgb-coral: 255, 92, 122;
+  --rgb-dorado: 232, 176, 74;
+  --rgb-placa: 18, 55, 42;
+  --rgb-traza: 42, 92, 72;
+  --rgb-elev-1: 10, 27, 20;
+
+  /* Niveles de elevación de superficie */
+  --elev-1: #0A1B14;
+  --elev-2: #12372A;
+  --elev-3: #164032;
+
+  /* Superficies sólidas derivadas */
+  --color-superficie-oscura: #0A1B14;
+  --color-superficie-placa: #12372A;
+  --color-superficie-elevada: #184737;
+  --color-superficie-acierto: #0D2E22;
+  --color-superficie-error: #2A1219;
+  --color-superficie-alerta: #241E0F;
+  --color-superficie-control: #193A2B;
+  --color-superficie-zona-activa: #142B21;
+
+  /* Energía y acento por zona */
+  --energia: 0;
+  --acento: #5CFFB0;
+  --acento-suave: rgba(92, 255, 176, 0.16);
+  --acento-borde: rgba(92, 255, 176, 0.55);
+  --acento-z2: #5CC8FF;
+  --acento-suave-z2: rgba(92, 200, 255, 0.16);
+  --acento-borde-z2: rgba(92, 200, 255, 0.58);
+
+  /* Colores por tipo de desafío (>= 4.5:1 sobre --elev-1) */
+  --tipo-vf: #5CFFB0;
+  --tipo-opcion: #5CC8FF;
+  --tipo-conectar: #E8B04A;
+  --tipo-clasificar: #C9A7FF;
+  --tipo-ordenar: #FFB37A;
+
+  /* Texto accesible derivado (>= 4.5:1 sobre superficies) */
+  --color-texto-suave: #C4D9CE;
+  --color-texto-coral: #FF8DA1;
+  --color-texto-oscuro: #0E1512;
+
+  /* Bordes, trazas y foco */
+  --color-borde-sutil: #275343;
+  --color-borde-control: #5C9B82;
+  --color-borde-cobre: #C77B3A;
+  --color-borde-dorado: #E8B04A;
+  --color-borde-menta: #5CFFB0;
+  --color-borde-coral: #FF5C7A;
+  --color-traza-inactiva: #2A5C48;
+  --color-foco: #E8B04A;
+  --color-primario-hover: #82FFC2;
+
+  /* Familias tipográficas con fallbacks seguros */
+  --font-titulo: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-texto: "Atkinson Hyperlegible", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala tipográfica responsive (base >= 18px / 1.125rem; UI >= 16px / 1rem) */
+  --text-base: 1.125rem;
+  --text-sm: 1rem;
+  --text-xs: 0.875rem;
+  --text-lg: clamp(1.25rem, 2.2vw, 1.75rem);
+  --text-xl: clamp(1.375rem, 2.8vw, 1.75rem);
+  --text-hero: clamp(1.75rem, 4.5vw, 2.75rem);
+  --line-height-base: 1.55;
+  --line-height-titulo: 1.2;
+
+  /* Espaciado y radios */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-pill: 9999px;
+
+  /* Sombras y elevación */
+  --shadow-panel: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-glow-menta: 0 0 0 3px rgba(var(--rgb-menta), 0.24);
+  --shadow-glow-dorado: 0 0 0 3px rgba(var(--rgb-dorado), 0.28);
+
+  /* Layout */
+  --shell-max-width: 1160px;
+  --touch-target: 48px;
+
+  /* Capas y tiempos */
+  --z-bg: 0;
+  --z-app: 1;
+  --z-hud: 10;
+  --z-confeti: 12;
+  --z-modal: 50;
+
+  --transicion-rapida: 160ms ease;
+  --transicion-media: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Tema Claro
+   -------------------------------------------------------------------------- */
+:root[data-tema="claro"] {
+  color-scheme: light;
+
+  --color-fondo: #E9F0EC;
+  --color-placa: #CFE2D7;
+  --color-cobre: #9A5420;
+  --color-dorado: #865600;
+  --color-menta: #07703F;
+  --color-coral: #B42340;
+  --color-texto: #0F1F18;
+
+  --rgb-menta: 7, 112, 63;
+  --rgb-coral: 180, 35, 64;
+  --rgb-dorado: 134, 86, 0;
+  --rgb-placa: 190, 216, 201;
+  --rgb-traza: 120, 160, 140;
+  --rgb-elev-1: 233, 240, 236;
+
+  --elev-1: #FFFFFF;
+  --elev-2: #F6FAF8;
+  --elev-3: #FFFFFF;
+
+  --color-superficie-oscura: #E7EFEA;
+  --color-superficie-placa: #E1ECE6;
+  --color-superficie-elevada: #FFFFFF;
+  --color-superficie-acierto: #E2F4EA;
+  --color-superficie-error: #FBE7EB;
+  --color-superficie-alerta: #FBF1DA;
+  --color-superficie-control: #E4F1EA;
+  --color-superficie-zona-activa: #FDF3DD;
+
+  --acento-suave: rgba(7, 112, 63, 0.12);
+  --acento-borde: rgba(7, 112, 63, 0.55);
+  --acento-z2: #0B5C8A;
+  --acento-suave-z2: rgba(11, 92, 138, 0.12);
+  --acento-borde-z2: rgba(11, 92, 138, 0.55);
+
+  --tipo-vf: #07703F;
+  --tipo-opcion: #0B5C8A;
+  --tipo-conectar: #865600;
+  --tipo-clasificar: #6A3DAD;
+  --tipo-ordenar: #964A0E;
+
+  --color-texto-suave: #3B5047;
+  --color-texto-coral: #A01F39;
+  --color-texto-oscuro: #FFFFFF;
+
+  --color-borde-sutil: #B7CCC1;
+  --color-borde-control: #5B7C6D;
+  --color-borde-cobre: #9A5420;
+  --color-borde-dorado: #865600;
+  --color-borde-menta: #07703F;
+  --color-borde-coral: #B42340;
+  --color-traza-inactiva: #9BB6A8;
+  --color-foco: #1F45B8;
+  --color-primario-hover: #055A32;
+
+  --shadow-panel: 0 8px 22px rgba(15, 31, 24, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Tema Neón
+   -------------------------------------------------------------------------- */
+:root[data-tema="neon"] {
+  color-scheme: dark;
+
+  --color-fondo: #0A0613;
+  --color-placa: #24124A;
+  --color-cobre: #FF8A3D;
+  --color-dorado: #FFE14D;
+  --color-menta: #3DF5FF;
+  --color-coral: #FF5C93;
+  --color-texto: #F8F3FF;
+
+  --rgb-menta: 61, 245, 255;
+  --rgb-coral: 255, 92, 147;
+  --rgb-dorado: 255, 225, 77;
+  --rgb-placa: 60, 24, 110;
+  --rgb-traza: 120, 70, 200;
+  --rgb-elev-1: 18, 10, 34;
+
+  --elev-1: #120A22;
+  --elev-2: #1A0F31;
+  --elev-3: #22143E;
+
+  --color-superficie-oscura: #0F081C;
+  --color-superficie-placa: #1A0F31;
+  --color-superficie-elevada: #2A1849;
+  --color-superficie-acierto: #0B2930;
+  --color-superficie-error: #300C22;
+  --color-superficie-alerta: #2A2108;
+  --color-superficie-control: #2A1849;
+  --color-superficie-zona-activa: #2A2108;
+
+  --acento-suave: rgba(61, 245, 255, 0.16);
+  --acento-borde: rgba(61, 245, 255, 0.6);
+  --acento-z2: #FF7AF0;
+  --acento-suave-z2: rgba(255, 122, 240, 0.16);
+  --acento-borde-z2: rgba(255, 122, 240, 0.6);
+
+  --tipo-vf: #3DF5FF;
+  --tipo-opcion: #8CB8FF;
+  --tipo-conectar: #FFE14D;
+  --tipo-clasificar: #E3A0FF;
+  --tipo-ordenar: #FFB36B;
+
+  --color-texto-suave: #D2C6EC;
+  --color-texto-coral: #FF9CC0;
+  --color-texto-oscuro: #0A0613;
+
+  --color-borde-sutil: #3C2A6B;
+  --color-borde-control: #8E77CC;
+  --color-borde-cobre: #FF8A3D;
+  --color-borde-dorado: #FFE14D;
+  --color-borde-menta: #3DF5FF;
+  --color-borde-coral: #FF5C93;
+  --color-traza-inactiva: #43307A;
+  --color-foco: #FFE14D;
+  --color-primario-hover: #8AF9FF;
+
+  --shadow-panel: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(61, 245, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Tema Terminal retro (verde sobre negro)
+   -------------------------------------------------------------------------- */
+:root[data-tema="terminal"] {
+  color-scheme: dark;
+
+  --color-fondo: #000000;
+  --color-placa: #0B1F0B;
+  --color-cobre: #4FBF3F;
+  --color-dorado: #FFC533;
+  --color-menta: #33FF66;
+  --color-coral: #FF5C5C;
+  --color-texto: #3DFF6E;
+
+  --rgb-menta: 51, 255, 102;
+  --rgb-coral: 255, 92, 92;
+  --rgb-dorado: 255, 197, 51;
+  --rgb-placa: 10, 40, 10;
+  --rgb-traza: 30, 90, 30;
+  --rgb-elev-1: 3, 8, 3;
+
+  --elev-1: #030803;
+  --elev-2: #071107;
+  --elev-3: #0B180B;
+
+  --color-superficie-oscura: #020602;
+  --color-superficie-placa: #071107;
+  --color-superficie-elevada: #0F220F;
+  --color-superficie-acierto: #082608;
+  --color-superficie-error: #2A0808;
+  --color-superficie-alerta: #261F00;
+  --color-superficie-control: #0F220F;
+  --color-superficie-zona-activa: #1C1800;
+
+  --acento-suave: rgba(51, 255, 102, 0.14);
+  --acento-borde: rgba(51, 255, 102, 0.55);
+  --acento-z2: #4DFFD2;
+  --acento-suave-z2: rgba(77, 255, 210, 0.14);
+  --acento-borde-z2: rgba(77, 255, 210, 0.55);
+
+  --tipo-vf: #33FF66;
+  --tipo-opcion: #4DFFD2;
+  --tipo-conectar: #FFC533;
+  --tipo-clasificar: #B8FF66;
+  --tipo-ordenar: #FFAA33;
+
+  --color-texto-suave: #2BD95A;
+  --color-texto-coral: #FF8A8A;
+  --color-texto-oscuro: #000000;
+
+  --color-borde-sutil: #1E4A1E;
+  --color-borde-control: #2EA34C;
+  --color-borde-cobre: #4FBF3F;
+  --color-borde-dorado: #FFC533;
+  --color-borde-menta: #33FF66;
+  --color-borde-coral: #FF5C5C;
+  --color-traza-inactiva: #1E4A1E;
+  --color-foco: #FFC533;
+  --color-primario-hover: #8AFFA8;
+
+  --font-titulo: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --shadow-panel: 0 0 0 1px rgba(51, 255, 102, 0.12), 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Tema Alto contraste
+   -------------------------------------------------------------------------- */
+:root[data-tema="contraste"] {
+  color-scheme: dark;
+
+  --color-fondo: #000000;
+  --color-placa: #1A1A1A;
+  --color-cobre: #FFB000;
+  --color-dorado: #FFFF00;
+  --color-menta: #3DFF8B;
+  --color-coral: #FF7070;
+  --color-texto: #FFFFFF;
+
+  --rgb-menta: 61, 255, 139;
+  --rgb-coral: 255, 112, 112;
+  --rgb-dorado: 255, 255, 0;
+  --rgb-placa: 0, 0, 0;
+  --rgb-traza: 90, 90, 90;
+  --rgb-elev-1: 0, 0, 0;
+
+  --elev-1: #000000;
+  --elev-2: #000000;
+  --elev-3: #000000;
+
+  --color-superficie-oscura: #000000;
+  --color-superficie-placa: #000000;
+  --color-superficie-elevada: #1A1A1A;
+  --color-superficie-acierto: #002B12;
+  --color-superficie-error: #330000;
+  --color-superficie-alerta: #2B2B00;
+  --color-superficie-control: #1A1A1A;
+  --color-superficie-zona-activa: #2B2B00;
+
+  --acento: #FFFF00;
+  --acento-suave: rgba(255, 255, 0, 0.16);
+  --acento-borde: #FFFF00;
+  --acento-z2: #00FFFF;
+  --acento-suave-z2: rgba(0, 255, 255, 0.16);
+  --acento-borde-z2: #00FFFF;
+
+  --tipo-vf: #3DFF8B;
+  --tipo-opcion: #00FFFF;
+  --tipo-conectar: #FFFF00;
+  --tipo-clasificar: #E0B0FF;
+  --tipo-ordenar: #FFB000;
+
+  --color-texto-suave: #FFFFFF;
+  --color-texto-coral: #FF9A9A;
+  --color-texto-oscuro: #000000;
+
+  --color-borde-sutil: #FFFFFF;
+  --color-borde-control: #FFFFFF;
+  --color-borde-cobre: #FFFFFF;
+  --color-borde-dorado: #FFFF00;
+  --color-borde-menta: #3DFF8B;
+  --color-borde-coral: #FF7070;
+  --color-traza-inactiva: #8C8C8C;
+  --color-foco: #00FFFF;
+  --color-primario-hover: #FFFFFF;
+
+  --shadow-panel: none;
+}
+
+/* Acento de la Zona 2 (sigue al tema activo) */
+body[data-zona="2"] {
+  --acento: var(--acento-z2);
+  --acento-suave: var(--acento-suave-z2);
+  --acento-borde: var(--acento-borde-z2);
+}

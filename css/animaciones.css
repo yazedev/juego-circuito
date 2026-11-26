@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Animaciones SVG y micro-interacciones (respetando prefers-reduced-motion)
+   ========================================================================== */
+
+@keyframes traza-energizar {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes power-on-placa {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.988);
+    box-shadow: 0 0 0 0 rgba(var(--rgb-menta), 0), var(--shadow-panel);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 28px 4px rgba(var(--rgb-menta), 0.36), inset 0 0 18px rgba(var(--rgb-dorado), 0.22);
+    border-color: var(--color-menta);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: var(--shadow-panel);
+  }
+}
+
+@keyframes feedback-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes puntos-subir {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1);
+  }
+}
+
+@keyframes nexus-traza-encender {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.45;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-nodo-encender {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes nexus-nucleo-latido {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(var(--rgb-menta), 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(var(--rgb-menta), 0.72));
+  }
+}
+
+@keyframes volt-respirar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes volt-antena-pulso {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(3deg);
+    opacity: 1;
+  }
+}
+
+.puntos-flotante {
+  position: absolute;
+  left: 0;
+  top: -1.1rem;
+  white-space: nowrap;
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-menta, #5CFFB0);
+  text-shadow: 0 2px 6px rgba(var(--rgb-elev-1), 0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Traza PCB energizada al resolver un desafío */
+  .traza-camino.is-resuelta {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: traza-energizar 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Destello neón de encendido de placa entre niveles */
+  .power-on-anim {
+    animation: power-on-placa 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Entrada ágil del panel de feedback (<= 180ms) */
+  .feedback-pop {
+    animation: feedback-pop-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Indicador flotante +N pts ascendente con fade */
+  .puntos-flotante {
+    animation: puntos-subir 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Secuencia de encendido progresivo de la placa madre NEXUS (P2) */
+  .nexus-encendiendo .nexus-traza {
+    stroke-dasharray: 180;
+    stroke-dashoffset: 180;
+    animation: nexus-traza-encender 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .nexus-encendiendo .nexus-nodo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nexus-nodo-encender 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  }
+
+  .nexus-encendiendo .nexus-nucleo {
+    animation: nexus-nucleo-latido 2.2s ease-in-out 420ms infinite;
+  }
+
+  /* Micro-animación sutil de Volt (respiración + antenita) */
+  .volt-svg {
+    animation: volt-respirar 3.2s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
+  .volt-svg .volt-antena,
+  .volt-svg [data-part="antena"],
+  .volt-svg #volt-antena {
+    transform-box: fill-box;
+    transform-origin: 50% 80%;
+    animation: volt-antena-pulso 2.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traza-camino.is-resuelta {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .traza-camino.is-resuelta,
+  .power-on-anim,
+  .feedback-pop,
+  .puntos-flotante,
+  .nexus-encendiendo,
+  .nexus-encendiendo *,
+  .volt-svg,
+  .volt-svg * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
