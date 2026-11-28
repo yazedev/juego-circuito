@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/insignias.css">
   <link rel="stylesheet" href="css/certificado.css">
   <link rel="stylesheet" href="css/creditos.css">
+  <link rel="stylesheet" href="css/videos.css">
 
   <script defer src="data/preguntas.js"></script>
   <script defer src="js/estado.js"></script>
@@ -40,6 +41,8 @@
   <script defer src="js/temas.js"></script>
   <script defer src="js/ajustes.js"></script>
   <script defer src="js/creditos.js"></script>
+  <script defer src="data/videos.js"></script>
+  <script defer src="js/videos.js"></script>
   <script defer src="js/desafios/vf.js"></script>
   <script defer src="js/desafios/opcion.js"></script>
   <script defer src="js/desafios/conectar.js"></script>
@@ -118,6 +121,21 @@
           >
             <span class="icono-svg" aria-hidden="true"></span>
             <span class="sonido-texto sr-only">Sonido: Off</span>
+          </button>
+          <button
+            id="btn-videos-hud"
+            type="button"
+            class="btn-icono"
+            data-abrir-videos
+            aria-haspopup="dialog"
+            aria-controls="modal-videos"
+            aria-label="Videos para aprender"
+            title="Videos para aprender"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="5" width="19" height="14" rx="3" />
+              <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" />
+            </svg>
           </button>
           <button
             id="btn-ayuda-hud"
@@ -244,6 +262,18 @@
                   Cómo jugar
                 </button>
               </div>
+              <button type="button" class="inicio-videos" data-abrir-videos aria-haspopup="dialog" aria-controls="modal-videos">
+                <span class="inicio-videos-icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                    <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="inicio-videos-texto">
+                  <strong>Antes de jugar: videos para aprender</strong>
+                  <span>6 videos cortos que explican lo que vas a necesitar en cada desafío.</span>
+                </span>
+              </button>
             </div>
             <div class="inicio-col-arte">
               <div id="inicio-placa-ilustracion" class="inicio-placa-ilustracion" aria-hidden="true"></div>
@@ -524,6 +554,44 @@
       <div class="modal-acciones">
         <button id="btn-cerrar-ajustes" type="button" class="btn btn-primario">
           Listo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Videos para aprender -->
+  <div
+    id="modal-videos"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="videos-titulo"
+    hidden
+  >
+    <div class="modal-panel panel-solido videos-panel">
+      <div class="videos-cabecera">
+        <h2 id="videos-titulo" class="modal-titulo">Videos para aprender</h2>
+        <p class="videos-intro">
+          Mirá estos videos antes de jugar o cuando te trabes en un desafío.
+          Cada uno dice con qué desafíos te ayuda.
+        </p>
+      </div>
+
+      <div class="videos-reproductor-bloque">
+        <div id="videos-reproductor" class="videos-reproductor">
+          <p class="videos-reproductor-vacio">Elegí un video de la lista para verlo acá.</p>
+        </div>
+        <div id="videos-actual" class="videos-actual" hidden>
+          <p id="videos-actual-titulo" class="videos-actual-titulo" aria-live="polite"></p>
+          <a id="videos-actual-enlace" class="videos-actual-enlace" href="#" target="_blank" rel="noopener noreferrer">¿No se ve? Abrilo en YouTube</a>
+        </div>
+      </div>
+
+      <div id="videos-lista" class="videos-lista"></div>
+
+      <div class="modal-acciones">
+        <button id="btn-cerrar-videos" type="button" class="btn btn-primario">
+          Cerrar
         </button>
       </div>
     </div>
