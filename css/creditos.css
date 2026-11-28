@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Créditos: pie de la pantalla de inicio y modal con autores y cátedra
+   ========================================================================== */
+
+.inicio-creditos {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1.5px solid var(--color-borde-sutil);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.inicio-creditos-texto {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+.inicio-creditos-grupo {
+  display: inline-block;
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-dorado);
+}
+
+.btn-creditos {
+  min-height: var(--touch-target);
+  padding: 0.25rem 1rem;
+  background-color: transparent;
+  color: var(--color-dorado);
+  border: 1.5px solid var(--color-borde-control);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-texto);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color var(--transicion-rapida), border-color var(--transicion-rapida);
+}
+
+.btn-creditos:hover {
+  background-color: var(--color-superficie-elevada);
+  border-color: var(--color-dorado);
+}
+
+.creditos-panel {
+  max-width: 520px;
+}
+
+.creditos-juego {
+  margin: 0;
+  color: var(--color-texto-suave);
+  line-height: 1.5;
+}
+
+.creditos-juego strong {
+  font-family: var(--font-titulo);
+  color: var(--color-texto);
+}
+
+.creditos-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.creditos-subtitulo {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-menta);
+}
+
+.creditos-autores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.creditos-detalle {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+.creditos-nota {
+  font-size: var(--text-xs);
+}

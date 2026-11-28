@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/ajustes.css">
   <link rel="stylesheet" href="css/insignias.css">
   <link rel="stylesheet" href="css/certificado.css">
+  <link rel="stylesheet" href="css/creditos.css">
 
   <script defer src="data/preguntas.js"></script>
   <script defer src="js/estado.js"></script>
@@ -38,6 +39,7 @@
   <script defer src="js/certificado.js"></script>
   <script defer src="js/temas.js"></script>
   <script defer src="js/ajustes.js"></script>
+  <script defer src="js/creditos.js"></script>
   <script defer src="js/desafios/vf.js"></script>
   <script defer src="js/desafios/opcion.js"></script>
   <script defer src="js/desafios/conectar.js"></script>
@@ -247,6 +249,15 @@
               <div id="inicio-placa-ilustracion" class="inicio-placa-ilustracion" aria-hidden="true"></div>
             </div>
           </div>
+          <footer class="inicio-creditos">
+            <p class="inicio-creditos-texto">
+              <span class="inicio-creditos-grupo">Grupo N.º 6</span>
+              Hugo Martín Cornejo · Fabricio Gastón Solórzano · Yazid Salomón Quinteros Nucciarelli
+            </p>
+            <button type="button" class="btn-creditos" data-abrir-creditos aria-haspopup="dialog" aria-controls="modal-creditos">
+              Créditos
+            </button>
+          </footer>
         </div>
       </section>
 
@@ -444,6 +455,9 @@
             <button id="btn-jugar-nuevo" type="button" class="btn btn-primario">
               Jugar de nuevo
             </button>
+            <button type="button" class="btn btn-secundario" data-abrir-creditos aria-haspopup="dialog" aria-controls="modal-creditos">
+              Créditos
+            </button>
           </div>
         </div>
       </section>
@@ -510,6 +524,47 @@
       <div class="modal-acciones">
         <button id="btn-cerrar-ajustes" type="button" class="btn btn-primario">
           Listo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Créditos -->
+  <div
+    id="modal-creditos"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="creditos-titulo"
+    hidden
+  >
+    <div class="modal-panel panel-solido creditos-panel">
+      <h2 id="creditos-titulo" class="modal-titulo">Créditos</h2>
+      <p class="creditos-juego">
+        <strong>CIRCUITO: Misión Reinicio</strong><br>
+        Hardware de la PC: componentes, fallas típicas y secuencia de arranque.
+      </p>
+      <section class="creditos-seccion" aria-labelledby="creditos-autores-titulo">
+        <h3 id="creditos-autores-titulo" class="creditos-subtitulo">Grupo N.º 6</h3>
+        <ul class="creditos-autores">
+          <li>Hugo Martín Cornejo</li>
+          <li>Fabricio Gastón Solórzano</li>
+          <li>Yazid Salomón Quinteros Nucciarelli</li>
+        </ul>
+      </section>
+      <section class="creditos-seccion" aria-labelledby="creditos-catedra-titulo">
+        <h3 id="creditos-catedra-titulo" class="creditos-subtitulo">Cátedra</h3>
+        <p class="creditos-detalle">
+          Diseño de Materiales para la Enseñanza · Prof. Rodolfo Rizo<br>
+          Ciclo de Profesorado en Computación · Sede CETUC<br>
+          Facultad de Ciencias Exactas y Naturales<br>
+          Universidad Nacional de Catamarca
+        </p>
+        <p class="creditos-detalle creditos-nota">Coloquio N.º 2 · Para 3.º año de Secundaria (Informática)</p>
+      </section>
+      <div class="modal-acciones">
+        <button id="btn-cerrar-creditos" type="button" class="btn btn-primario">
+          Cerrar
         </button>
       </div>
     </div>
